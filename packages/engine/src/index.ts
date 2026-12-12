@@ -16,3 +16,7 @@ export {
   type SolveRequest, type SolveResult, type FormulaInput, type FormulaHit,
 } from "./formulas/engine.js";
 export type { CategoryDef, CategoryId, FormulaDef, VariableDef, SolverDef, VariantDef, DimCheck, VarConstraint } from "./formulas/types.js";
+export {
+  CURRENCIES, getCurrency, parseEcbDailyXml, convertWithEcb, convertWithManualRate, roundToMinorUnits,
+  type CurrencyDef, type RateTable, type CurrencyConversion, type EcbOptions,
+} from "./currency/currency.js";

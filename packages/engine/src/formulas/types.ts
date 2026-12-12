@@ -1,7 +1,7 @@
 import type { LocalizedText } from "../data/types.js";
 import type { Q } from "../mathx.js";
 
-export type CategoryId = "mechanics" | "hydraulics" | "electricity" | "thermodynamics" | "motion" | "geometry" | "aviation";
+export type CategoryId = "mechanics" | "hydraulics" | "electricity" | "thermodynamics" | "motion" | "geometry" | "aviation" | "everyday";
 
 /** Restrições em unidade SI (base) da grandeza; min/max inclusivos. */
 export interface VarConstraint {

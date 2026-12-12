@@ -25,7 +25,11 @@ export type EngineErrorCode =
   | "NO_REAL_SOLUTION"
   | "INNER_NOT_SMALLER"
   | "TRIANGLE_INEQUALITY"
-  | "ABSOLUTE_PRESSURE_NOT_ALLOWED";
+  | "ABSOLUTE_PRESSURE_NOT_ALLOWED"
+  | "UNKNOWN_CURRENCY"
+  | "RATE_UNAVAILABLE"
+  | "INVALID_RATE"
+  | "RATES_INVALID";
 
 export interface EngineError {
   readonly code: EngineErrorCode;
@@ -132,6 +136,22 @@ const MESSAGES: Record<EngineErrorCode, Record<Locale, string>> = {
   INNER_NOT_SMALLER: {
     pt: "{inner} tem de ser menor que {outer}.",
     en: "{inner} must be smaller than {outer}.",
+  },
+  UNKNOWN_CURRENCY: {
+    pt: "Moeda desconhecida: {currency}.",
+    en: "Unknown currency: {currency}.",
+  },
+  RATE_UNAVAILABLE: {
+    pt: "Não há taxa para {currency} nesta tabela ({source}, {date}). Indique uma taxa manual.",
+    en: "No rate for {currency} in this table ({source}, {date}). Enter a manual rate.",
+  },
+  INVALID_RATE: {
+    pt: "A taxa de câmbio tem de ser um número positivo.",
+    en: "The exchange rate must be a positive number.",
+  },
+  RATES_INVALID: {
+    pt: "A tabela de taxas recebida não é válida ({reason}). Foi mantida a última tabela guardada.",
+    en: "The received rate table is not valid ({reason}). The last saved table was kept.",
   },
   ABSOLUTE_PRESSURE_NOT_ALLOWED: {
     pt: "Esta ficha usa pressão relativa (manométrica). Use uma unidade relativa em vez de {unit}.",

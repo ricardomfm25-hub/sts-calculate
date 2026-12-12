@@ -8,6 +8,7 @@ import { normalize } from "../search.js";
 import { getConstant } from "./constants.js";
 import { AVIATION } from "./defs/aviation.js";
 import { ELECTRICITY } from "./defs/electricity.js";
+import { EVERYDAY } from "./defs/everyday.js";
 import { GEOMETRY } from "./defs/geometry.js";
 import { HYDRAULICS } from "./defs/hydraulics.js";
 import { MECHANICS } from "./defs/mechanics.js";
@@ -25,6 +26,7 @@ export const CATEGORIES: readonly CategoryDef[] = [
   { id: "motion", name: t("Movimento e rotação", "Motion & rotation"), formulas: MOTION },
   { id: "geometry", name: t("Geometria", "Geometry"), formulas: GEOMETRY },
   { id: "aviation", name: t("Aviação", "Aviation"), formulas: AVIATION },
+  { id: "everyday", name: t("Dia a dia", "Everyday"), formulas: EVERYDAY },
 ];
 
 const FORMULAS = new Map<string, FormulaDef>();

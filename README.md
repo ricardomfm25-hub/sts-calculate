@@ -8,6 +8,7 @@ Princípio: **apenas conversões e cálculos determinísticos** — sem previsõ
 ```
 packages/engine   Motor TypeScript puro (sem dependências de runtime, sem UI, sem backend)
 apps/web          App PWA (F3 — ainda por construir)
+supabase/         Serviço de taxas de câmbio do BCE (código pronto, não implementado)
 docs/             Decisões técnicas (ADR)
 ```
 
@@ -18,7 +19,8 @@ docs/             Decisões técnicas (ADR)
 | F0 Fundações | ✅ concluída |
 | F1 Motor de conversão (17 grupos) | ✅ concluída |
 | F2 Motor de fórmulas (32 fichas) | ✅ concluída |
-| **Total** | **308 testes a passar · cobertura de linhas 99,5 %** |
+| Moeda (BCE + manual) e categoria Dia a dia | ✅ concluída |
+| **Total** | **349 testes a passar** |
 | F3 App PWA · F4 Biblioteca · F5 QA | ⏳ seguinte: F3 |
 
 ## Comandos
@@ -58,3 +60,13 @@ Requer Node ≥ 22.
 - **Pressão:** as fichas trabalham com pressão relativa; unidades absolutas são recusadas.
 - **Precisão:** resultados exatos quando possível; com √, cos ou π, aproximação com 60 algarismos e garantia de 40 (`reliableDigits`).
 - **Testes:** 144 casos resolvidos à mão (≥3 por ficha, sempre com um caso de erro), valores irracionais verificados contra uma implementação independente (Python decimal), velocidade do som verificada contra a ICAO, e um teste de coerência que obriga todas as formas de resolver de cada ficha a concordar entre si.
+
+## Moeda
+
+- 30 moedas da tabela de referência do BCE; taxa automática (BCE) ou manual.
+- `parseEcbDailyXml` lê o ficheiro do BCE de forma estrita; `convertWithEcb` faz câmbio direto ou cruzado via EUR, de forma exata sobre os valores publicados, e devolve fonte, data, idade, aviso de desatualização e algarismos significativos com sentido.
+- `convertWithManualRate` para taxas escritas pelo utilizador; `roundToMinorUnits` arredonda às casas da moeda (ISO 4217).
+
+## Dia a dia
+
+37 fichas no total: às 32 técnicas juntam-se Percentagem, Variação percentual, Aumento/desconto/valor original, Margem e markup, Regra de três.

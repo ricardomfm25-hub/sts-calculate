@@ -6,11 +6,11 @@ import {
 } from "../src/index.js";
 import { R, expectError, unwrap } from "./helpers.js";
 
-test("32 fichas em 7 categorias, conforme a lista fechada", () => {
+test("37 fichas em 8 categorias, conforme a lista fechada (REV01)", () => {
   assert.deepEqual(CATEGORIES.map((c) => [c.id, c.formulas.length]), [
-    ["mechanics", 6], ["hydraulics", 6], ["electricity", 5], ["thermodynamics", 4], ["motion", 5], ["geometry", 3], ["aviation", 3],
+    ["mechanics", 6], ["hydraulics", 6], ["electricity", 5], ["thermodynamics", 4], ["motion", 5], ["geometry", 3], ["aviation", 3], ["everyday", 5],
   ]);
-  assert.equal(listFormulas().length, 32);
+  assert.equal(listFormulas().length, 37);
   for (const f of listFormulas()) {
     assert.ok(f.name.pt && f.name.en, f.id);
     for (const c of f.conditions ?? []) assert.ok(c.pt && c.en, `${f.id}: condição PT/EN`);
@@ -103,6 +103,10 @@ test("pesquisa de fichas PT/EN e sinónimos", () => {
   assert.equal(first("hipotenusa"), "geo.pythagoras");
   assert.equal(first("cilindro hidraulico"), "hyd.cylinder_force");
   assert.equal(first("rate of descent", "en"), "avi.climb_descent");
+  assert.equal(first("iva"), "day.adjust");
+  assert.equal(first("markup"), "day.margin");
+  assert.equal(first("regra de três"), "day.rule3");
+  assert.equal(first("percentagem"), "day.percent");
   assert.deepEqual(searchFormulas("", "pt"), []);
 });
 
@@ -144,6 +148,11 @@ const SAMPLES: Record<string, Record<string, Record<string, string>>> = {
   "avi.dst": { _: { gs: "60", t: "1800" } },
   "avi.climb_descent": { _: { dh: "914.4", t: "360", gs: "61.73" } },
   "avi.mach": { _: { tas: "240", T: "230" } },
+  "day.percent": { _: { p: "0.15", B: "80" } },
+  "day.change": { _: { V1: "40", V2: "52" } },
+  "day.adjust": { increase: { V0: "100", p: "0.23" }, decrease: { V0: "250", p: "0.15" } },
+  "day.margin": { _: { C: "80", P: "100" } },
+  "day.rule3": { direct: { a: "3", b: "12", c: "7" }, inverse: { a: "4", b: "6", c: "8" } },
 };
 
 const REL_TOL = R("1e-40");

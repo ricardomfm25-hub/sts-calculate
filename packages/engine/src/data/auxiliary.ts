@@ -79,8 +79,17 @@ const gradient: KindDef = {
   ],
 };
 
+const number: KindDef = {
+  id: "number",
+  name: t("Valor (número)", "Value (number)"),
+  dimension: DIMENSIONLESS,
+  siUnit: "number.one",
+  note: t("Valores sem unidade física: preços, quantidades, contagens.", "Values without a physical unit: prices, quantities, counts."),
+  units: [{ id: "number.one", symbol: "", name: t("número", "number"), factor: "1", source: "SI" }],
+};
+
 export const AUX_GROUP: GroupDef = {
   id: "aux",
   name: t("Auxiliares de fórmulas", "Formula auxiliaries"),
-  kinds: [angle, ratio, mach, specificHeat, expansion, gradient],
+  kinds: [angle, ratio, mach, specificHeat, expansion, gradient, number],
 };
