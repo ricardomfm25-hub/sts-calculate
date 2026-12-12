@@ -14,7 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile=false
+      # Sem pnpm-lock.yaml ainda: o primeiro install na CI gera-o. Quando o lockfile
+      # estiver no repositório, voltar a ativar "cache: pnpm" e usar --frozen-lockfile.
+      - run: pnpm install --no-frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
