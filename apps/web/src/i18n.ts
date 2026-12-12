@@ -1,0 +1,100 @@
+import type { Locale } from "@sts/calculate-engine";
+import { getSettings } from "./store.js";
+
+const STRINGS = {
+  appName: { pt: "STS Calculate", en: "STS Calculate" },
+  tagline: { pt: "Smart Temp Systems", en: "Smart Temp Systems" },
+  search: { pt: "Pesquisar unidade, fórmula ou moeda", en: "Search unit, formula or currency" },
+  searchPh: { pt: "Pesquisar: psi, nós, binário, IVA…", en: "Search: psi, knots, torque, VAT…" },
+  favorites: { pt: "Favoritos", en: "Favourites" },
+  recents: { pt: "Recentes", en: "Recent" },
+  conversions: { pt: "Conversões", en: "Conversions" },
+  formulas: { pt: "Fórmulas", en: "Formulas" },
+  library: { pt: "Biblioteca", en: "Library" },
+  settings: { pt: "Definições", en: "Settings" },
+  convert: { pt: "Converter", en: "Convert" },
+  back: { pt: "Voltar", en: "Back" },
+  currency: { pt: "Moeda", en: "Currency" },
+  currencyUnits: { pt: "€ · US$ · £", en: "€ · US$ · £" },
+  noResults: { pt: "Sem resultados.", en: "No results." },
+  value: { pt: "Valor", en: "Value" },
+  from: { pt: "De", en: "From" },
+  to: { pt: "Para", en: "To" },
+  unit: { pt: "Unidade", en: "Unit" },
+  quantity: { pt: "Grandeza", en: "Quantity" },
+  swap: { pt: "Trocar unidades", en: "Swap units" },
+  copy: { pt: "Copiar resultado", en: "Copy result" },
+  copied: { pt: "Copiado", en: "Copied" },
+  exact: { pt: "Valor exato", en: "Exact value" },
+  rounded: { pt: "Arredondado", en: "Rounded" },
+  approx: { pt: "Aproximado (π, √ ou cos)", en: "Approximate (π, √ or cos)" },
+  allUnits: { pt: "Todas as unidades", en: "All units" },
+  addFav: { pt: "Adicionar aos favoritos", en: "Add to favourites" },
+  ambient: { pt: "Pressão atmosférica de referência (absoluta)", en: "Reference atmospheric pressure (absolute)" },
+  calculate: { pt: "Calcular", en: "Calculate" },
+  variant: { pt: "Variante", en: "Variant" },
+  leaveEmpty: { pt: "Preencha o que sabe. O alvo é calculado a partir disso.", en: "Fill in what you know. The target is calculated from it." },
+  result: { pt: "Resultado", en: "Result" },
+  conditions: { pt: "Condições", en: "Conditions" },
+  constants: { pt: "Constantes", en: "Constants" },
+  ignored: { pt: "Não usados neste cálculo", en: "Not used in this calculation" },
+  listHint: { pt: "Valores separados por ;", en: "Values separated by ;" },
+  enterValues: { pt: "Introduza os valores para ver o resultado.", en: "Enter the values to see the result." },
+  amount: { pt: "Montante", en: "Amount" },
+  rateEcb: { pt: "Taxa BCE", en: "ECB rate" },
+  rateManual: { pt: "Taxa manual", en: "Manual rate" },
+  manualRate: { pt: "Taxa: 1 {from} = ? {to}", en: "Rate: 1 {from} = ? {to}" },
+  refresh: { pt: "Atualizar taxas", en: "Update rates" },
+  noService: {
+    pt: "O serviço de taxas do BCE ainda não está ligado nesta instalação. Use a taxa manual.",
+    en: "The ECB rate service is not connected in this installation yet. Use a manual rate.",
+  },
+  noTable: { pt: "Ainda não há taxas guardadas neste dispositivo.", en: "No rates saved on this device yet." },
+  fetchFailed: { pt: "Não foi possível obter taxas novas. A usar a última tabela guardada.", en: "Could not fetch new rates. Using the last saved table." },
+  ecbSource: { pt: "BCE · referência de {date} · há {age} dia(s) · apenas informativa.", en: "ECB · reference of {date} · {age} day(s) old · for information only." },
+  stale: { pt: "Taxa desatualizada: atualize ou use uma taxa manual.", en: "Outdated rate: update or use a manual rate." },
+  manualSource: { pt: "Taxa escrita por si: cálculo totalmente determinístico.", en: "Rate entered by you: fully deterministic calculation." },
+  rateDigits: { pt: "A taxa publicada tem {n} algarismos significativos: o resultado não é mais preciso do que isso.", en: "The published rate has {n} significant digits: the result is no more precise than that." },
+  currencyRules: {
+    pt: "Taxas de referência do BCE, publicadas uma vez por dia útil. Funciona offline com a última tabela guardada.",
+    en: "ECB reference rates, published once per working day. Works offline with the last saved table.",
+  },
+  language: { pt: "Idioma", en: "Language" },
+  precision: { pt: "Precisão dos resultados", en: "Result precision" },
+  significant: { pt: "Significativos", en: "Significant" },
+  decimals: { pt: "Casas decimais", en: "Decimal places" },
+  digitsSig: { pt: "Algarismos significativos", en: "Significant digits" },
+  digitsDec: { pt: "Casas decimais", en: "Decimal places" },
+  less: { pt: "Menos", en: "Fewer" },
+  more: { pt: "Mais", en: "More" },
+  grouping: { pt: "Agrupar milhares", en: "Group thousands" },
+  groupingHint: { pt: "Espaço fino SI: 10 668", en: "SI thin space: 10 668" },
+  scientific: { pt: "Notação científica automática", en: "Automatic scientific notation" },
+  scientificHint: { pt: "Para valores muito grandes ou pequenos", en: "For very large or small values" },
+  theme: { pt: "Tema", en: "Theme" },
+  light: { pt: "Claro", en: "Light" },
+  dark: { pt: "Escuro", en: "Dark" },
+  system: { pt: "Sistema", en: "System" },
+  data: { pt: "Dados no dispositivo", en: "Data on this device" },
+  clear: { pt: "Apagar favoritos e recentes", en: "Clear favourites and recents" },
+  cleared: { pt: "Favoritos e recentes apagados", en: "Favourites and recents cleared" },
+  dataHint: { pt: "Ficam só neste dispositivo. Sem conta, sem servidor. Funciona offline.", en: "They stay on this device only. No account, no server. Works offline." },
+  example: { pt: "Exemplo", en: "Example" },
+  libraryIntro: { pt: "Cada unidade, a sua definição exata e a fonte.", en: "Every unit, its exact definition and its source." },
+  exactDef: { pt: "exato", en: "exact" },
+  approxDef: { pt: "com π", en: "with π" },
+  offlineReady: { pt: "Pronta para usar offline.", en: "Ready to use offline." },
+  notFound: { pt: "Página não encontrada.", en: "Page not found." },
+} as const;
+
+export type StringKey = keyof typeof STRINGS;
+
+export function t(key: StringKey, params: Record<string, string | number> = {}, locale?: Locale): string {
+  const lang = locale ?? getSettings().lang;
+  return STRINGS[key][lang].replace(/\{(\w+)\}/g, (_, k: string) => String(params[k] ?? `{${k}}`));
+}
+
+/** Texto localizado de dados do motor ({pt, en}). */
+export function L(text: { pt: string; en: string }): string {
+  return text[getSettings().lang];
+}

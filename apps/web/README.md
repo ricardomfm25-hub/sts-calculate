@@ -1,10 +1,26 @@
 # apps/web — STS Calculate PWA
 
-A construir na fase F3, sobre `@sts/calculate-engine`.
+App instalável e offline, em TypeScript puro, sem dependências de runtime. Usa diretamente o motor
+`@sts/calculate-engine` (carregado no browser por import map).
 
-Requisitos já decididos:
-- PWA instalável, funcional offline (service worker com cache de todos os recursos).
-- Idiomas PT e EN; separador decimal conforme o idioma.
-- Ecrã inicial: pesquisa, favoritos, recentes, 7 categorias de fórmulas e 17 grupos de conversão.
-- Favoritos e histórico só no dispositivo (IndexedDB), sem conta nem backend.
-- Mostrar sempre: unidade, "≈" quando o resultado não é exato, notas/condições da unidade.
+## Comandos
+
+```bash
+pnpm --filter @sts/calculate-web build   # gera dist/
+pnpm --filter @sts/calculate-web test    # build + verificação estática (imports, CSP, manifesto, service worker)
+pnpm --filter @sts/calculate-web serve   # http://127.0.0.1:4173/
+node apps/web/scripts/e2e.mjs [capturas] # testes no browser (requer playwright + Chromium)
+```
+
+## Ecrãs
+
+Início (pesquisa, favoritos, recentes, 18 grupos) · Conversor (17 grupos, todas as unidades, abs/rel com atmosfera explícita) ·
+Fórmulas (as 37 fichas, geradas a partir das definições do motor) · Moeda (BCE + taxa manual) · Biblioteca (definição exata e fonte de cada unidade) · Definições.
+
+## Segurança e fiabilidade
+
+- Content Security Policy restrita (só scripts próprios; import map por hash).
+- Nenhum texto do utilizador é inserido como HTML.
+- Favoritos, recentes e definições só no dispositivo (localStorage, com tolerância a falhas).
+- Service worker com pré-cache de todos os ficheiros e versão por hash do conteúdo.
+- `config.js` → `ratesUrl`: endereço do serviço de taxas (vazio até o serviço Supabase ser implementado).

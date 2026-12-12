@@ -7,7 +7,7 @@ Princípio: **apenas conversões e cálculos determinísticos** — sem previsõ
 
 ```
 packages/engine   Motor TypeScript puro (sem dependências de runtime, sem UI, sem backend)
-apps/web          App PWA (F3 — ainda por construir)
+apps/web          App PWA (F3): TypeScript puro, offline, PT/EN
 supabase/         Serviço de taxas de câmbio do BCE (código pronto, não implementado)
 docs/             Decisões técnicas (ADR)
 ```
@@ -21,7 +21,8 @@ docs/             Decisões técnicas (ADR)
 | F2 Motor de fórmulas (32 fichas) | ✅ concluída |
 | Moeda (BCE + manual) e categoria Dia a dia | ✅ concluída |
 | **Total** | **349 testes a passar** |
-| F3 App PWA · F4 Biblioteca · F5 QA | ⏳ seguinte: F3 |
+| F3 App PWA | ✅ primeira versão — 19 cenários de ponta a ponta no browser |
+| F4 Biblioteca · F5 QA | ⏳ (base da biblioteca já na App) |
 
 ## Comandos
 
