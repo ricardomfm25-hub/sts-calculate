@@ -14,11 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Sem pnpm-lock.yaml ainda: o install gera-o e a CI publica-o como artefacto
-      # para ser versionado. Depois: "cache: pnpm" + --frozen-lockfile.
-      - run: pnpm install --no-frozen-lockfile
-      - name: Lockfile (temporário, para versionar)
-        run: echo "LOCKFILE_B64:$(gzip -9c pnpm-lock.yaml | base64 -w0)"
+          cache: pnpm
+      # Versões fixas pelo pnpm-lock.yaml: a CI falha se o lockfile não corresponder.
+      - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
 
@@ -31,7 +29,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: pnpm install --no-frozen-lockfile
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - name: Build (staging)
         run: pnpm --filter @sts/calculate-web build
         env:
