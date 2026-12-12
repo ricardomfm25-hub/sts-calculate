@@ -17,10 +17,8 @@ jobs:
       # Sem pnpm-lock.yaml ainda: o install gera-o e a CI publica-o como artefacto
       # para ser versionado. Depois: "cache: pnpm" + --frozen-lockfile.
       - run: pnpm install --no-frozen-lockfile
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pnpm-lock
-          path: pnpm-lock.yaml
+      - name: Lockfile (temporário, para versionar)
+        run: echo "LOCKFILE_B64:$(gzip -9c pnpm-lock.yaml | base64 -w0)"
       - run: pnpm typecheck
       - run: pnpm test
 
