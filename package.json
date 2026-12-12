@@ -1,0 +1,18 @@
+{
+  "name": "sts-calculate",
+  "private": true,
+  "version": "0.1.0",
+  "description": "STS Calculate — conversor universal de unidades e calculadora técnica (Smart Temp Systems)",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.0"
+  }
+}

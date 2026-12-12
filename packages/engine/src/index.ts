@@ -1,0 +1,10 @@
+export { Rational } from "./rational.js";
+export { PI_50, parseFactor, resolveFactor, type Factor } from "./factor.js";
+export { dim, dimEq, dimMul, dimDiv, dimPow, dimToString, DIMENSIONLESS, type Dimension } from "./dimension.js";
+export { parseUserNumber } from "./parse.js";
+export { formatRational, roundToDecimals, roundToSignificant, exponent10, type FormatOptions, type Formatted } from "./format.js";
+export { convert, convertInput, type Conversion, type ConvertOptions } from "./convert.js";
+export { getUnit, getKind, listGroups, listUnits, type ResolvedUnit } from "./registry.js";
+export { searchUnits, normalize, type SearchHit } from "./search.js";
+export { errorMessage, ERROR_CODES, type EngineError, type EngineErrorCode, type Locale, type Result } from "./errors.js";
+export type { GroupDef, KindDef, UnitDef, LocalizedText, SourceRef } from "./data/types.js";
