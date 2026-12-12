@@ -49,8 +49,12 @@ test("integridade: IDs, unidade SI, textos PT/EN, fontes", () => {
 });
 
 test("mensagens de erro completas em PT e EN, com os mesmos parâmetros", () => {
+  const placeholders = (txt: string) => [...txt.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
   for (const code of ERROR_CODES) {
-    const params = { input: "X", unit: "X", from: "X", to: "X" };
+    const rawPt = errorMessage({ code, params: {} }, "pt");
+    const rawEn = errorMessage({ code, params: {} }, "en");
+    assert.deepEqual(placeholders(rawPt), placeholders(rawEn), `${code}: mesmos parâmetros PT/EN`);
+    const params = Object.fromEntries(placeholders(rawPt).map((k) => [k as string, "X"]));
     const pt = errorMessage({ code, params }, "pt");
     const en = errorMessage({ code, params }, "en");
     assert.ok(pt.length > 10 && en.length > 10, code);

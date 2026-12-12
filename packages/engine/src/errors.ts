@@ -10,7 +10,22 @@ export type EngineErrorCode =
   | "BELOW_ABSOLUTE_ZERO"
   | "NEGATIVE_ABSOLUTE_PRESSURE"
   | "PRESSURE_REFERENCE_REQUIRED"
-  | "INVALID_AMBIENT_PRESSURE";
+  | "INVALID_AMBIENT_PRESSURE"
+  | "UNKNOWN_FORMULA"
+  | "VARIANT_REQUIRED"
+  | "UNKNOWN_VARIANT"
+  | "UNKNOWN_TARGET"
+  | "MISSING_INPUT"
+  | "WRONG_UNIT_KIND"
+  | "LIST_TOO_SHORT"
+  | "CONSTRAINT_POSITIVE"
+  | "CONSTRAINT_NON_NEGATIVE"
+  | "CONSTRAINT_RANGE"
+  | "DIVISION_BY_ZERO"
+  | "NO_REAL_SOLUTION"
+  | "INNER_NOT_SMALLER"
+  | "TRIANGLE_INEQUALITY"
+  | "ABSOLUTE_PRESSURE_NOT_ALLOWED";
 
 export interface EngineError {
   readonly code: EngineErrorCode;
@@ -65,6 +80,66 @@ const MESSAGES: Record<EngineErrorCode, Record<Locale, string>> = {
   INVALID_AMBIENT_PRESSURE: {
     pt: "A pressão atmosférica de referência tem de ser positiva.",
     en: "The reference atmospheric pressure must be positive.",
+  },
+  UNKNOWN_FORMULA: {
+    pt: "Fórmula desconhecida: {formula}.",
+    en: "Unknown formula: {formula}.",
+  },
+  VARIANT_REQUIRED: {
+    pt: "Escolha uma variante: {variants}.",
+    en: "Choose a variant: {variants}.",
+  },
+  UNKNOWN_VARIANT: {
+    pt: "Variante desconhecida: {variant}.",
+    en: "Unknown variant: {variant}.",
+  },
+  UNKNOWN_TARGET: {
+    pt: "Esta ficha não calcula {target}.",
+    en: "This sheet does not calculate {target}.",
+  },
+  MISSING_INPUT: {
+    pt: "Para calcular {target} indique: {missing}.",
+    en: "To calculate {target} enter: {missing}.",
+  },
+  WRONG_UNIT_KIND: {
+    pt: "A unidade {unit} não serve para {variable}.",
+    en: "Unit {unit} is not valid for {variable}.",
+  },
+  LIST_TOO_SHORT: {
+    pt: "Indique pelo menos {min} valores em {variable}.",
+    en: "Enter at least {min} values for {variable}.",
+  },
+  CONSTRAINT_POSITIVE: {
+    pt: "{variable} tem de ser maior que zero.",
+    en: "{variable} must be greater than zero.",
+  },
+  CONSTRAINT_NON_NEGATIVE: {
+    pt: "{variable} não pode ser negativo.",
+    en: "{variable} cannot be negative.",
+  },
+  CONSTRAINT_RANGE: {
+    pt: "{variable} tem de estar entre {min} e {max}. Verifique os dados.",
+    en: "{variable} must be between {min} and {max}. Check the data.",
+  },
+  DIVISION_BY_ZERO: {
+    pt: "Os dados levam a uma divisão por zero: não há resultado.",
+    en: "The data lead to a division by zero: there is no result.",
+  },
+  NO_REAL_SOLUTION: {
+    pt: "Os dados não têm solução real (ex.: hipotenusa menor que um cateto).",
+    en: "The data have no real solution (e.g. hypotenuse shorter than a leg).",
+  },
+  INNER_NOT_SMALLER: {
+    pt: "{inner} tem de ser menor que {outer}.",
+    en: "{inner} must be smaller than {outer}.",
+  },
+  ABSOLUTE_PRESSURE_NOT_ALLOWED: {
+    pt: "Esta ficha usa pressão relativa (manométrica). Use uma unidade relativa em vez de {unit}.",
+    en: "This sheet uses gauge pressure. Use a gauge unit instead of {unit}.",
+  },
+  TRIANGLE_INEQUALITY: {
+    pt: "Estes lados não formam um triângulo: cada lado tem de ser menor que a soma dos outros dois.",
+    en: "These sides do not form a triangle: each side must be shorter than the sum of the other two.",
   },
 };
 

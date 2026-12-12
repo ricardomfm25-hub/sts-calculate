@@ -16,9 +16,10 @@ docs/             Decisões técnicas (ADR)
 | Fase | Estado |
 |---|---|
 | F0 Fundações | ✅ concluída |
-| F1 Motor de conversão (17 grupos) | ✅ concluída — 110 testes, cobertura de linhas 98,8 % |
-| F2 Motor de fórmulas (32 fichas) | ⏳ seguinte |
-| F3 App PWA · F4 Biblioteca · F5 QA | ⏳ |
+| F1 Motor de conversão (17 grupos) | ✅ concluída |
+| F2 Motor de fórmulas (32 fichas) | ✅ concluída |
+| **Total** | **308 testes a passar · cobertura de linhas 99,5 %** |
+| F3 App PWA · F4 Biblioteca · F5 QA | ⏳ seguinte: F3 |
 
 ## Comandos
 
@@ -47,3 +48,13 @@ Requer Node ≥ 22.
 - **Ida e volta A→B→A exata** e transitividade via SI, para todos os pares de unidades de cada grandeza.
 - **Consistência** das unidades compostas (psi = lbf/in², kt = NM/h, TR = 12 000 BTU/h…) e das dimensões.
 - **Integridade do catálogo:** IDs únicos, textos PT/EN, fontes, mensagens de erro.
+
+## Motor de fórmulas (F2)
+
+- **32 fichas, 7 categorias, 15 variantes, 142 formas de resolver.** Cada ficha resolve qualquer variável: o motor escolhe a forma de resolver pelas entradas indicadas e diz exatamente o que falta (`MISSING_INPUT: d, θ`).
+- **Validação dimensional no arranque:** cada ficha declara as suas equações dimensionais; uma definição inconsistente impede o motor de arrancar.
+- **Validação dimensional na entrada:** cada variável aceita só unidades da sua grandeza (ΔT só aceita diferenças de temperatura, nunca °C absolutos).
+- **Restrições físicas:** positivos, intervalos (cos φ ≤ 1, η ≤ 100 %, 0° ≤ θ ≤ 180°), zero absoluto, desigualdade triangular, haste < êmbolo, divisões por zero e raízes negativas — sempre com mensagem clara em PT/EN.
+- **Pressão:** as fichas trabalham com pressão relativa; unidades absolutas são recusadas.
+- **Precisão:** resultados exatos quando possível; com √, cos ou π, aproximação com 60 algarismos e garantia de 40 (`reliableDigits`).
+- **Testes:** 144 casos resolvidos à mão (≥3 por ficha, sempre com um caso de erro), valores irracionais verificados contra uma implementação independente (Python decimal), velocidade do som verificada contra a ICAO, e um teste de coerência que obriga todas as formas de resolver de cada ficha a concordar entre si.
