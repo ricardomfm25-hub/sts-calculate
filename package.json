@@ -5,7 +5,7 @@
   "description": "STS Calculate — conversor universal de unidades e calculadora técnica (Smart Temp Systems)",
   "packageManager": "pnpm@9.15.0",
   "engines": {
-    "node": ">=22"
+    "node": "22.x"
   },
   "scripts": {
     "build": "pnpm -r run build",
