@@ -1,12 +1,13 @@
 import { getKind } from "@sts/calculate-engine";
 import { h, icon, type Child } from "./dom.js";
 import { L, t, type StringKey } from "./i18n.js";
+import { productSwitcher } from "./products.js";
 
 export function screen(title: string, opts: { back?: string; actions?: Child; tab?: "convert" | "formulas" | "library" | "settings" } = {}, ...body: Child[]): HTMLElement {
   return h("div", { class: "screen" },
     h("header", { class: "bar" },
       opts.back ? h("a", { class: "icon-btn", href: opts.back, "aria-label": t("back") }, icon("back")) : null,
-      h("h1", { class: opts.back ? "" : "brand" }, title),
+      opts.back ? h("h1", {}, title) : h("h1", { class: "brand" }, h("span", { class: "sr" }, title), productSwitcher()),
       h("div", { class: "bar-actions" }, opts.actions ?? null),
     ),
     h("main", { class: "content", id: "main", tabindex: "-1" }, ...body),

@@ -35,6 +35,19 @@ for (const f of walk(dist).filter((p) => p.endsWith(".js") && !p.endsWith("sw.js
   }
 }
 
+// config.js: ambiente coerente — Live só aponta para Live, Staging só para Staging.
+{
+  const cfgSrc = readFileSync(join(dist, "config.js"), "utf8");
+  const cfg = JSON.parse(cfgSrc.slice(cfgSrc.indexOf("{"), cfgSrc.lastIndexOf("}") + 1));
+  if (!["live", "staging"].includes(cfg.env)) fail("config.js: ambiente inválido");
+  for (const p of cfg.products ?? []) {
+    if (!/^https:\/\//.test(p.url)) fail(`config.js: ${p.id} sem https`);
+    const isStaging = /staging/.test(p.url);
+    if (cfg.env === "live" && isStaging) fail(`config.js: Live aponta para staging (${p.url})`);
+    if (cfg.env === "staging" && !isStaging) fail(`config.js: Staging aponta para Live (${p.url})`);
+  }
+}
+
 const sw = readFileSync(join(dist, "sw.js"), "utf8");
 for (const f of walk(dist).map((p) => "./" + relative(dist, p).split("\\").join("/")).filter((p) => p !== "./sw.js")) {
   if (!sw.includes(`"${f}"`)) fail(`service worker não guarda ${f}`);

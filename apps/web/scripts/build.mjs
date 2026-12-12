@@ -37,6 +37,25 @@ for (const f of walk(join(engine, "dist", "src"))) {
 }
 for (const f of walk(join(dist, "js"))) if (f.endsWith(".map")) rmSync(f);
 
+// Configuração por ambiente (nunca misturar Live com Staging).
+// STS_ENV explícito; senão, no Vercel: produção → live; ramo "staging" ou pré-visualizações → staging.
+const env = process.env.STS_ENV === "live" || process.env.STS_ENV === "staging"
+  ? process.env.STS_ENV
+  : process.env.VERCEL_ENV === "production" ? "live" : "staging";
+const PRODUCTS = {
+  live: [
+    { id: "cold", name: "STS Cold", url: "https://live.stsapp.pt/", description: { pt: "Monitorização de temperatura", en: "Temperature monitoring" } },
+    { id: "calculate", name: "STS Calculate", url: "https://calculate.stsapp.pt/", description: { pt: "Conversões e cálculos técnicos", en: "Conversions and technical calculations" } },
+  ],
+  staging: [
+    { id: "cold", name: "STS Cold", url: "https://sts-cold-staging.vercel.app/", description: { pt: "Monitorização de temperatura (staging)", en: "Temperature monitoring (staging)" } },
+    { id: "calculate", name: "STS Calculate", url: "https://calculate-staging.stsapp.pt/", description: { pt: "Conversões e cálculos técnicos (staging)", en: "Conversions and technical calculations (staging)" } },
+  ],
+};
+const ratesUrl = /^https:\/\//.test(process.env.STS_RATES_URL ?? "") ? process.env.STS_RATES_URL : "";
+writeFileSync(join(dist, "config.js"),
+  `// Gerado no build (${env}). Não editar à mão.\nwindow.STS_CONFIG = ${JSON.stringify({ env, ratesUrl, products: PRODUCTS[env] }, null, 2)};\n`);
+
 // CSP: hash do import map em linha
 const indexPath = join(dist, "index.html");
 let html = readFileSync(indexPath, "utf8");
@@ -54,4 +73,4 @@ const sw = readFileSync(join(here, "sw.template.js"), "utf8")
 writeFileSync(join(dist, "sw.js"), sw);
 
 if (!existsSync(join(dist, "js", "main.js"))) throw new Error("main.js em falta");
-console.log(`PWA construída: ${files.length + 1} ficheiros · versão ${version}`);
+console.log(`PWA construída (${env}): ${files.length + 1} ficheiros · versão ${version}`);

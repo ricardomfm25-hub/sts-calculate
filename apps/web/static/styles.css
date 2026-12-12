@@ -133,3 +133,16 @@ input[type="text"] { height: 50px; width: 100%; padding: 0 12px; border-radius: 
 .light-field > span:first-child { color: rgba(255,255,255,.85); }
 .light-field select { background: #fff; color: #10151B; border-color: transparent; max-width: 100%; }
 .details { gap: 8px; }
+
+/* Seletor de produtos STS */
+.switcher { position: relative; font-size: 20px; }
+.switcher summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; margin-left: -8px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+.switcher summary::-webkit-details-marker { display: none; }
+.switcher summary:hover { background: var(--seg); }
+.chev { font-size: 14px; color: var(--muted); }
+.env-badge { font-size: 10px; font-weight: 800; letter-spacing: .06em; padding: 3px 6px; border-radius: 6px; background: #FFF1CC; color: #6B4A00; }
+.switcher-menu { position: absolute; z-index: 10; top: calc(100% + 6px); left: -8px; min-width: 260px; margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 15px; }
+.switcher-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; min-height: 44px; }
+.switcher-item small { color: var(--muted); font-weight: 400; }
+a.switcher-item:hover, a.switcher-item:focus-visible { background: var(--seg); }
+.switcher-item.current { background: var(--chip); color: var(--accent-ink); }

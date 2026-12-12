@@ -37,9 +37,18 @@ await step("Início: carrega, 18 grupos, sem overflow", async () => {
   await page.goto(BASE);
   await page.waitForSelector(".tile");
   assert.equal(await page.locator(".tile").count(), 18);
-  assert.equal(await text("h1"), "STS Calculate");
+  assert.equal(await text(".switcher-name"), "STS Calculate");
   await noOverflow();
   await shot("01-inicio");
+});
+
+await step("Seletor de produtos: STS Calculate → STS Cold do mesmo ambiente", async () => {
+  await page.click(".switcher summary");
+  const href = await page.locator('.switcher-menu a:has-text("STS Cold")').getAttribute("href");
+  const env = await page.evaluate(() => window.STS_CONFIG.env);
+  assert.ok(env === "live" ? href === "https://live.stsapp.pt/" : href === "https://sts-cold-staging.vercel.app/", `${env} → ${href}`);
+  await shot("00-seletor");
+  await page.click(".switcher summary");
 });
 
 await step("Pesquisa: 'psi' leva ao conversor de pressão", async () => {
