@@ -4,7 +4,8 @@ import { FormulaError, Q, RELIABLE_DIGITS } from "../mathx.js";
 import { Rational } from "../rational.js";
 import { getKind, getUnit, type ResolvedUnit } from "../registry.js";
 import { resolveFactor } from "../factor.js";
-import { normalize } from "../search.js";
+import { fuzzyScore } from "../fuzzy.js";
+import { normalize, queryTokens } from "../search.js";
 import { getConstant } from "./constants.js";
 import { AVIATION } from "./defs/aviation.js";
 import { ELECTRICITY } from "./defs/electricity.js";
@@ -280,21 +281,37 @@ export interface FormulaHit {
 export function searchFormulas(query: string, locale: Locale, limit = 10): FormulaHit[] {
   const q = normalize(query);
   if (!q) return [];
+  const tokens = queryTokens(query);
   const hits: FormulaHit[] = [];
   for (const f of FORMULAS.values()) {
-    const own = normalize(f.name[locale]);
-    const other = normalize(f.name[locale === "pt" ? "en" : "pt"]);
-    const aliases = (f.aliases ?? []).map(normalize);
-    const vars = f.variables.flatMap((x) => [normalize(x.name.pt), normalize(x.name.en)]);
-    const variants = (f.variants ?? []).flatMap((x) => [normalize(x.name.pt), normalize(x.name.en)]);
-    let score = 0;
-    if (own === q || other === q || aliases.includes(q)) score = 100;
-    else if (own.startsWith(q) || other.startsWith(q)) score = 80;
-    else if (aliases.some((a) => a.startsWith(q))) score = 70;
-    else if (own.includes(q) || other.includes(q) || aliases.some((a) => a.includes(q))) score = 50;
-    else if (variants.some((x) => x.includes(q))) score = 40;
-    else if (q.length >= 3 && vars.some((x) => x.includes(q))) score = 20;
+    const terms: FormulaTerms = {
+      own: normalize(f.name[locale]),
+      other: normalize(f.name[locale === "pt" ? "en" : "pt"]),
+      aliases: (f.aliases ?? []).map(normalize),
+      vars: f.variables.flatMap((x) => [normalize(x.name.pt), normalize(x.name.en)]),
+      variants: (f.variants ?? []).flatMap((x) => [normalize(x.name.pt), normalize(x.name.en)]),
+      words: [f.name.pt, f.name.en, ...(f.aliases ?? [])].flatMap((x) => x.split(/[\s/()–-]+/)).map(normalize).filter((x) => x.length >= 3),
+    };
+    let score = scoreFormula(q, terms);
+    if (score === 0 && tokens.length > 1) {
+      const each = tokens.map((tk) => scoreFormula(tk, terms));
+      if (each.every((x) => x > 0)) score = Math.max(1, Math.floor(Math.min(...each) * 0.8));
+    }
     if (score) hits.push({ formulaId: f.id, score });
   }
   return hits.sort((a, b) => b.score - a.score).slice(0, limit);
+}
+
+interface FormulaTerms { own: string; other: string; aliases: string[]; vars: string[]; variants: string[]; words: string[] }
+
+function scoreFormula(q: string, t: FormulaTerms): number {
+  if (t.own === q || t.other === q || t.aliases.includes(q)) return 100;
+  if (t.own.startsWith(q) || t.other.startsWith(q)) return 80;
+  if (t.aliases.some((a) => a.startsWith(q))) return 70;
+  if (t.own.includes(q) || t.other.includes(q) || t.aliases.some((a) => a.includes(q))) return 50;
+  if (t.variants.some((x) => x.includes(q))) return 40;
+  if (q.length >= 3 && t.vars.some((x) => x.includes(q))) return 20;
+  // Gralhas: contra o nome inteiro e contra cada palavra do nome/sinónimos ("potensia" → potência).
+  const fz = Math.max(0, ...[t.own, t.other, ...t.aliases, ...t.words].map((x) => fuzzyScore(q, x)));
+  return fz ? 10 + fz : 0;
 }

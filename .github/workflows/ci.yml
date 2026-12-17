@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, staging]
   pull_request:
 
 jobs:
@@ -14,8 +14,44 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Sem pnpm-lock.yaml ainda: o primeiro install na CI gera-o. Quando o lockfile
-      # estiver no repositório, voltar a ativar "cache: pnpm" e usar --frozen-lockfile.
-      - run: pnpm install --no-frozen-lockfile
+          cache: pnpm
+      # Versões fixas pelo pnpm-lock.yaml: a CI falha se o lockfile não corresponder.
+      - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
+
+  e2e:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build (staging)
+        run: pnpm --filter @sts/calculate-web build
+        env:
+          STS_ENV: staging
+      - name: Playwright + Chromium (fora do workspace)
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Testes no browser (23 cenários)
+        run: node apps/web/scripts/e2e.mjs "$RUNNER_TEMP/shots"
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+      - name: Adaptação a 8 tamanhos de ecrã (320 px a 1920 px)
+        run: node apps/web/scripts/responsive.mjs
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screenshots
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore

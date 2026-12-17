@@ -1,0 +1,20 @@
+{
+  "name": "@sts/calculate-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "STS Calculate — App PWA (TypeScript sem dependências de runtime)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p ../../packages/engine/tsconfig.json && tsc -p tsconfig.json --noEmit",
+    "test": "node scripts/build.mjs && node scripts/check-dist.mjs",
+    "serve": "node scripts/serve.mjs",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "@sts/calculate-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.0"
+  }
+}
