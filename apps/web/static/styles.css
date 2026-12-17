@@ -234,3 +234,30 @@ input::placeholder { color: var(--muted); font-weight: 500; }
 }
 
 .wide-select select { width: 100%; }
+
+/* ── Símbolos por tipo (pastilha turquesa) ───────────────────────────── */
+.ic { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: var(--kicker); background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(94, 234, 212, 0.22); }
+.ic svg { width: 17px; height: 17px; }
+[data-theme="light"] .ic { color: #0f766e; background: rgba(15, 118, 110, 0.09); border-color: rgba(15, 118, 110, 0.2); }
+@media (prefers-color-scheme: light) { [data-theme="system"] .ic { color: #0f766e; background: rgba(15, 118, 110, 0.09); border-color: rgba(15, 118, 110, 0.2); } }
+.tile { min-height: 92px; justify-content: flex-start; }
+.tile .ic { margin-bottom: 4px; }
+h1.with-ic { display: flex; align-items: center; gap: 8px; min-width: 0; }
+h1.with-ic .ic { width: 26px; height: 26px; border-radius: 8px; }
+h1.with-ic .ic svg { width: 15px; height: 15px; }
+.label.with-ic { display: flex; align-items: center; gap: 8px; }
+.label.with-ic .ic { width: 24px; height: 24px; border-radius: 7px; }
+.label.with-ic .ic svg { width: 14px; height: 14px; }
+.list-item.with-ic { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+.list-item.with-ic .li-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+/* ── Pesquisa inteligente ────────────────────────────────────────────── */
+.search-tips { margin: 6px 2px 0; }
+.search-results { display: grid; gap: 10px; margin-top: 10px; }
+.quick.card { display: flex; flex-direction: row; text-align: left; }
+.quick { display: flex; align-items: center; gap: 12px; padding: 14px; text-decoration: none; color: var(--ink); }
+.quick:hover { border-color: rgba(94, 234, 212, 0.45); }
+.quick-main { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.quick-main b { font-size: 18px; color: var(--accent-ink); overflow-wrap: anywhere; }
+.quick-main small:first-child { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--kicker); }
+.quick > svg { color: var(--muted); flex: none; }

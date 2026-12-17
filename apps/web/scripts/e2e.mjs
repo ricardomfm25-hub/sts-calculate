@@ -60,6 +60,38 @@ await step("Pesquisa: 'psi' leva ao conversor de pressão", async () => {
   assert.match(await text("output.big"), /0,0689476 bar/);
 });
 
+await step("Símbolos: cada mosaico tem ícone", async () => {
+  await page.goto(BASE + "#/");
+  await page.waitForSelector(".tile");
+  const tiles = await page.locator(".tile").count();
+  const withIcon = await page.locator(".tile .ic svg path[d]:not([d=''])").count();
+  if (tiles !== withIcon) throw new Error(`${withIcon}/${tiles} mosaicos com ícone`);
+});
+
+await step("Pesquisa inteligente: '100 psi em bar' dá o resultado direto e abre o conversor preenchido", async () => {
+  await page.goto(BASE + "#/");
+  await page.fill('input[type="search"]', "100 psi em bar");
+  const quick = await page.locator(".quick b").textContent();
+  if (!/≈ 6,89476 bar/.test(quick ?? "")) throw new Error("resultado: " + quick);
+  await noOverflow();
+  await shot("01b-pesquisa-direta");
+  await page.press('input[type="search"]', "Enter");
+  await page.waitForURL(/#\/c\/pressure/);
+  await page.waitForSelector(".big-input");
+  if ((await page.inputValue(".big-input")) !== "100") throw new Error("valor não pré-preenchido");
+});
+
+await step("Pesquisa inteligente: gralhas ('fahrenhiet') e várias palavras ('pressao psi')", async () => {
+  await page.goto(BASE + "#/");
+  await page.fill('input[type="search"]', "fahrenhiet");
+  const first = await page.locator(".search-results .list-item").first().textContent();
+  if (!/°F/.test(first ?? "")) throw new Error("gralha: " + first);
+  await page.fill('input[type="search"]', "pressao psi");
+  const n = await page.locator(".search-results .list-item").count();
+  if (n === 0) throw new Error("várias palavras sem resultados");
+  await shot("01c-pesquisa-gralhas");
+});
+
 await step("Conversor: 1 bar → psi = 14,5038 (≈), 2,5 bar → 36,2594", async () => {
   await page.goto(BASE + "#/c/pressure");
   await page.waitForSelector("output.big");

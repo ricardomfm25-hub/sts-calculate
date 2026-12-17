@@ -2,7 +2,7 @@ import {
   CATEGORIES, Rational, errorMessage, getConstant, getFormula, getKind, getUnit, parseUserNumber, resultIn, solvableTargets, solve,
   type FormulaDef, type FormulaInput, type VariableDef,
 } from "@sts/calculate-engine";
-import { h, replace } from "../dom.js";
+import { badgeIcon, h, replace } from "../dom.js";
 import { fmt, plain } from "../fmt.js";
 import { L, t } from "../i18n.js";
 import { getSettings, isFavorite, pushRecent, toggleFavorite } from "../store.js";
@@ -12,7 +12,8 @@ import { numberInput, screen, section, segmented, unitSelect } from "../ui.js";
 export function formulasView(): HTMLElement {
   return screen(t("formulas"), { tab: "formulas" },
     CATEGORIES.map((c) =>
-      section(L(c.name),
+      h("section", { class: "section" },
+        h("h2", { class: "label with-ic" }, badgeIcon(`c-${c.id}`), L(c.name)),
         h("ul", { class: "list card" }, c.formulas.map((f) =>
           h("li", {}, h("a", { class: "list-item", href: `#/f/${f.id}` }, h("span", {}, L(f.name)), h("small", { class: "mono" }, f.display))))),
       )),
@@ -136,7 +137,7 @@ export function formulaView(id: string): HTMLElement | null {
 
   renderControls();
   paintFav();
-  const view = screen(L(f.name), { back: "#/formulas", actions: favBtn, tab: "formulas" },
+  const view = screen(L(f.name), { icon: `c-${f.category}`, back: "#/formulas", actions: favBtn, tab: "formulas" },
     variantBox, targetBox, fieldsBox, resultBox,
     f.conditions?.length ? section(t("conditions"), h("ul", { class: "bullets" }, f.conditions.map((c) => h("li", {}, L(c))))) : null,
     f.constants?.length ? section(t("constants"), h("ul", { class: "bullets" }, f.constants.map((cid) => {

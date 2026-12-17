@@ -37,7 +37,8 @@ export function converterView(groupId: string, params: URLSearchParams): HTMLEle
   }
   const toParam = params.get("to");
   if (toParam && getUnit(toParam)?.kind.id === kind.id) to = toParam;
-  let value = "1";
+  const v = params.get("v");
+  let value = v && v.length <= 40 ? v : "1";
   let ambient = "";
   let copied = false;
 
@@ -120,7 +121,7 @@ export function converterView(groupId: string, params: URLSearchParams): HTMLEle
   const input = numberInput(value, (v) => { value = v; refreshResult(); }, t("value"), { class: "big-input" });
 
   renderSelectors();
-  const view = screen(L(group.name), { back: "#/", actions: favBtn, tab: "convert" },
+  const view = screen(L(group.name), { icon: `g-${group.id}`, back: "#/", actions: favBtn, tab: "convert" },
     kindBox,
     h("div", { class: "card" },
       h("div", { class: "pair" }, h("label", { class: "field grow" }, h("span", {}, t("value")), input), h("div", { class: "field" }, h("span", {}, t("from")), fromSel)),

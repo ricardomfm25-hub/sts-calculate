@@ -125,7 +125,7 @@ export function currencyView(): HTMLElement {
     replace(infoBox, lines.map((l) => h("p", {}, l)));
   }
 
-  const view = screen(t("currency"), { back: "#/", tab: "convert", actions: h("button", { type: "button", class: "icon-btn", "aria-label": t("refresh"), onclick: () => void refresh() }, icon("convert")) },
+  const view = screen(t("currency"), { icon: "g-currency", back: "#/", tab: "convert", actions: h("button", { type: "button", class: "icon-btn", "aria-label": t("refresh"), onclick: () => void refresh() }, icon("convert")) },
     sourceBox,
     h("div", { class: "card" },
       h("div", { class: "pair" }, h("label", { class: "field grow" }, h("span", {}, t("amount")), numberInput(amount, (v) => { amount = v; paintResult(); }, t("amount"), { class: "big-input" })), h("div", { class: "field" }, h("span", {}, t("from")), fromSlot)),

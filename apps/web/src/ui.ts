@@ -1,9 +1,9 @@
 import { getKind } from "@sts/calculate-engine";
-import { h, icon, type Child } from "./dom.js";
+import { badgeIcon, h, icon, type Child } from "./dom.js";
 import { L, t, type StringKey } from "./i18n.js";
 import { envBadge, productSwitcher } from "./products.js";
 
-export function screen(title: string, opts: { back?: string; actions?: Child; tab?: "convert" | "formulas" | "library" | "settings" } = {}, ...body: Child[]): HTMLElement {
+export function screen(title: string, opts: { back?: string; actions?: Child; tab?: "convert" | "formulas" | "library" | "settings"; icon?: string } = {}, ...body: Child[]): HTMLElement {
   return h("div", { class: "screen" },
     h("header", { class: "bar" },
       opts.back
@@ -11,7 +11,7 @@ export function screen(title: string, opts: { back?: string; actions?: Child; ta
         : h("span", { class: "logo-mark" }, h("img", { src: "./icons/sts-logo.png", alt: "STS", width: "57", height: "38" })),
       h("div", { class: "bar-main" },
         h("div", { class: "kicker" }, productSwitcher(), envBadge()),
-        h("h1", {}, title),
+        h("h1", { class: opts.icon ? "with-ic" : undefined }, opts.icon ? badgeIcon(opts.icon) : null, title),
       ),
       h("div", { class: "bar-actions" }, opts.actions ?? null),
     ),
