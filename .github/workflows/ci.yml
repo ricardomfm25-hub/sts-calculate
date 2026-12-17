@@ -41,8 +41,12 @@ jobs:
           npm init -y >/dev/null
           npm install --no-save playwright@1.63.0
           npx playwright install --with-deps chromium
-      - name: Testes no browser (20 cenários)
+      - name: Testes no browser (23 cenários)
         run: node apps/web/scripts/e2e.mjs "$RUNNER_TEMP/shots"
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
+      - name: Adaptação a 8 tamanhos de ecrã (320 px a 1920 px)
+        run: node apps/web/scripts/responsive.mjs
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright
       - if: always()

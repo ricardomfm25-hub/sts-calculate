@@ -99,7 +99,7 @@ button { cursor: pointer; }
 .grid-ic { display: inline-grid; grid-template-columns: repeat(2, 5px); gap: 2px; }
 .grid-ic i { width: 5px; height: 5px; border-radius: 1px; background: currentColor; }
 .chev { font-size: 10px; opacity: .8; }
-.switcher-menu { position: absolute; z-index: 50; top: calc(100% + 8px); left: 0; min-width: 260px; margin: 0; padding: 6px; list-style: none;
+.switcher-menu { position: absolute; z-index: 50; top: calc(100% + 8px); left: 0; min-width: min(260px, calc(100vw - 32px)); max-width: calc(100vw - 32px); margin: 0; padding: 6px; list-style: none;
   background: var(--surface-strong); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   text-transform: none; letter-spacing: normal; font-size: 14px; font-weight: 400; }
 .switcher-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; min-height: 44px; color: var(--ink); }
@@ -261,3 +261,5 @@ h1.with-ic .ic svg { width: 15px; height: 15px; }
 .quick-main b { font-size: 18px; color: var(--accent-ink); overflow-wrap: anywhere; }
 .quick-main small:first-child { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--kicker); }
 .quick > svg { color: var(--muted); flex: none; }
+@media (max-width: 360px) { .switcher-menu { position: fixed; left: 16px; right: 16px; top: 92px; min-width: 0; } }
+@media (max-width: 360px) { .bar h1 { font-size: 19px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; } }
