@@ -27,10 +27,11 @@ export function productSwitcher(): HTMLElement {
   const lang = getSettings().lang;
   const products = (config().products ?? []).filter((p) => typeof p.url === "string" && /^https:\/\//.test(p.url));
   const env = config().env;
+  const grid = h("span", { class: "grid-ic", "aria-hidden": "true" }, h("i", {}), h("i", {}), h("i", {}), h("i", {}));
   return h("details", { class: "switcher" },
     h("summary", { "aria-label": lang === "pt" ? "Mudar de produto STS" : "Switch STS product" },
+      grid,
       h("span", { class: "switcher-name" }, "STS Calculate"),
-      env === "staging" ? h("span", { class: "env-badge" }, "STAGING") : null,
       h("span", { class: "chev", "aria-hidden": "true" }, "▾"),
     ),
     h("ul", { class: "switcher-menu" },
@@ -40,4 +41,12 @@ export function productSwitcher(): HTMLElement {
         h("li", {}, h("a", { class: "switcher-item", href: p.url, rel: "noopener" }, h("b", {}, p.name), h("small", {}, p.description[lang])))),
     ),
   );
+}
+
+/** Etiqueta de ambiente, igual à do STS Cold: âmbar = Staging, verde = Live. */
+export function envBadge(): HTMLElement | null {
+  const env = config().env;
+  if (env !== "staging" && env !== "live") return null;
+  return h("span", { class: "env-badge " + env, title: env === "staging" ? "Ambiente de testes" : "Ambiente de produção" },
+    h("i", { "aria-hidden": "true" }), env === "staging" ? "Staging" : "Live");
 }

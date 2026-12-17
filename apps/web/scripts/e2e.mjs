@@ -37,7 +37,7 @@ await step("Início: carrega, 18 grupos, sem overflow", async () => {
   await page.goto(BASE);
   await page.waitForSelector(".tile");
   assert.equal(await page.locator(".tile").count(), 18);
-  assert.equal(await text(".switcher-name"), "STS Calculate");
+  assert.equal(await page.locator(".switcher-name").first().textContent(), "STS Calculate");
   await noOverflow();
   await shot("01-inicio");
 });
@@ -182,13 +182,15 @@ await step("Idioma EN: interface e separador decimal mudam", async () => {
   await page.click('button:has-text("Português")');
 });
 
-await step("Tema escuro aplica-se", async () => {
+await step("Tema claro e escuro (escuro por defeito, como o Cold)", async () => {
   await page.goto(BASE + "#/settings");
+  await page.click('button:has-text("Claro")');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(238, 247, 246)");
+  await shot("07b-claro");
   await page.click('button:has-text("Escuro")');
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  assert.equal(bg, "rgb(13, 17, 23)");
+  assert.equal(bg, "rgb(7, 11, 18)");
   await shot("07-escuro");
-  await page.click('button:has-text("Sistema")');
 });
 
 await step("Offline: depois da 1.ª visita, a App abre sem rede", async () => {

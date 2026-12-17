@@ -3,6 +3,7 @@ import { getSettings } from "./store.js";
 
 const STRINGS = {
   appName: { pt: "STS Calculate", en: "STS Calculate" },
+  homeTitle: { pt: "Converter e calcular", en: "Convert and calculate" },
   tagline: { pt: "Smart Temp Systems", en: "Smart Temp Systems" },
   search: { pt: "Pesquisar unidade, fórmula ou moeda", en: "Search unit, formula or currency" },
   searchPh: { pt: "Pesquisar: psi, nós, binário, IVA…", en: "Search: psi, knots, torque, VAT…" },

@@ -49,7 +49,7 @@ export function homeView(): HTMLElement {
     { href: "#/currency", name: t("currency"), hint: t("currencyUnits") },
   ];
 
-  return screen(t("appName"), { tab: "convert", actions: h("a", { class: "pill", href: "#/settings" }, getSettings().lang.toUpperCase()) },
+  return screen(t("homeTitle"), { tab: "convert", actions: h("a", { class: "pill", href: "#/settings" }, getSettings().lang.toUpperCase()) },
     h("label", { class: "search" },
       h("span", { class: "sr" }, t("search")),
       icon("search"),

@@ -36,7 +36,7 @@ function write(key: string, value: unknown): void {
 
 const defaultLang = (): Locale => (typeof navigator !== "undefined" && navigator.language.toLowerCase().startsWith("pt") ? "pt" : "en");
 
-export const DEFAULT_SETTINGS: Settings = { lang: defaultLang(), mode: "significant", digits: 6, group: true, sci: true, theme: "system" };
+export const DEFAULT_SETTINGS: Settings = { lang: defaultLang(), mode: "significant", digits: 6, group: true, sci: true, theme: "dark" };
 
 function sanitize(s: Partial<Settings>): Settings {
   const d = DEFAULT_SETTINGS;
@@ -50,7 +50,7 @@ function sanitize(s: Partial<Settings>): Settings {
     digits,
     group: typeof s.group === "boolean" ? s.group : d.group,
     sci: typeof s.sci === "boolean" ? s.sci : d.sci,
-    theme: s.theme === "light" || s.theme === "dark" ? s.theme : "system",
+    theme: s.theme === "light" || s.theme === "dark" || s.theme === "system" ? s.theme : d.theme,
   };
 }
 
