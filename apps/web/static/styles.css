@@ -1,10 +1,11 @@
-/* STS Calculate — identidade visual do STS Cold (tokens do dashboard Cold, tema escuro por defeito). */
+/* STS Calculate — tema STS Night: identidade do STS Cold (fundo #070b12, turquesa), mais limpa.
+   Escuro por defeito, claro e sistema. Os mesmos tokens vão servir o Cold e o Grow. */
 :root {
   --bg: #070b12;
-  --page-bg: radial-gradient(circle at 18% 0%, rgba(20, 184, 166, 0.14) 0%, transparent 34%), linear-gradient(180deg, #071018 0%, #0a111b 44%, #070b12 100%);
-  --surface: rgba(15, 23, 42, 0.74);
+  --page-bg: linear-gradient(180deg, #0a111b 0%, #070b12 60%);
+  --surface: rgba(17, 25, 40, 0.88);
   --surface-strong: rgba(9, 15, 26, 0.98);
-  --line: rgba(148, 163, 184, 0.15);
+  --line: rgba(148, 163, 184, 0.13);
   --line-strong: rgba(148, 163, 184, 0.28);
   --ink: #f8fafc;
   --text: #e5edf7;
@@ -19,16 +20,16 @@
   --seg: rgba(8, 13, 23, 0.55);
   --seg-on: rgba(45, 212, 191, 0.16);
   --error: #f87171;
-  --shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 28px rgba(0, 0, 0, 0.20);
   --bar-bg: rgba(11, 18, 32, 0.86);
-  --result-bg: radial-gradient(ellipse at 14% 0%, rgba(45, 212, 191, 0.30) 0%, transparent 60%), linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+  --result-bg: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
   --bg: #eef7f6;
-  --page-bg: radial-gradient(circle at 18% 0%, rgba(20, 184, 166, 0.12) 0%, transparent 34%), linear-gradient(180deg, #f4fbfa 0%, #eef7f6 100%);
+  --page-bg: linear-gradient(180deg, #f4fbfa 0%, #eef7f6 100%);
   --surface: rgba(255, 255, 255, 0.82);
   --surface-strong: rgba(255, 255, 255, 0.96);
   --line: rgba(51, 65, 85, 0.12);
@@ -46,7 +47,7 @@
 @media (prefers-color-scheme: light) {
   :root[data-theme="system"] {
     --bg: #eef7f6;
-    --page-bg: radial-gradient(circle at 18% 0%, rgba(20, 184, 166, 0.12) 0%, transparent 34%), linear-gradient(180deg, #f4fbfa 0%, #eef7f6 100%);
+    --page-bg: linear-gradient(180deg, #f4fbfa 0%, #eef7f6 100%);
     --surface: rgba(255, 255, 255, 0.82); --surface-strong: rgba(255, 255, 255, 0.96);
     --line: rgba(51, 65, 85, 0.12); --line-strong: rgba(15, 118, 110, 0.24);
     --ink: #102033; --text: #102033; --muted: #475569; --input: rgba(255, 255, 255, 0.95);
@@ -79,8 +80,8 @@ button { cursor: pointer; }
 .logo-mark { flex: 0 0 auto; display: flex; align-items: center; padding-right: 12px; border-right: 1px solid var(--line); }
 .logo-mark img { width: 57px; height: 38px; object-fit: contain; display: block; }
 .bar-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.kicker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--kicker); font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; }
-.bar h1 { margin: 0; color: var(--ink); font-size: 19px; line-height: 1.15; font-weight: 900; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kicker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--kicker); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+.bar h1 { margin: 0; color: var(--ink); font-size: 19px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar-actions { flex: 0 0 auto; display: flex; gap: 4px; align-items: center; }
 .content { flex: 1 1 auto; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px; outline: none; }
 
@@ -112,7 +113,7 @@ a.switcher-item:hover, a.switcher-item:focus-visible { background: var(--seg-on)
 .tabs { position: sticky; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 12px max(10px, env(safe-area-inset-bottom)); padding: 6px;
   background: var(--bar-bg); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .tab { min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: var(--muted); border-radius: 12px; border: 1px solid transparent; }
-.tab.on { color: var(--kicker); background: radial-gradient(ellipse at 50% 0%, rgba(45, 212, 191, 0.22) 0%, transparent 72%), var(--seg-on); border-color: rgba(94, 234, 212, 0.26); }
+.tab.on { color: var(--kicker); background: var(--seg-on); border-color: rgba(94, 234, 212, 0.26); }
 
 .icon-btn { min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; background: transparent; border-radius: 12px; color: var(--accent-ink); font-size: 20px; font-weight: 700; }
 .icon-btn.round { border-color: var(--line-strong); background: var(--input); border-radius: 999px; }
@@ -126,7 +127,7 @@ a.switcher-item:hover, a.switcher-item:focus-visible { background: var(--seg-on)
 .search-results:empty { display: none; }
 
 .section { display: flex; flex-direction: column; gap: 8px; }
-.label { margin: 0; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--kicker); }
+.label { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--kicker); }
 .label.light { color: rgba(255, 255, 255, .88); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -263,3 +264,7 @@ h1.with-ic .ic svg { width: 15px; height: 15px; }
 .quick > svg { color: var(--muted); flex: none; }
 @media (max-width: 360px) { .switcher-menu { position: fixed; left: 16px; right: 16px; top: 92px; min-width: 0; } }
 @media (max-width: 360px) { .bar h1 { font-size: 19px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; } }
+
+/* ── Definições: geral (todo o STS) e só do produto ─────────────────── */
+.flush { margin: 0; }
+.section-title { margin: 8px 0 -8px; }
